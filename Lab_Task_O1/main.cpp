@@ -4,7 +4,7 @@
 #include <cctype>
 using namespace std;
 
-// All the main work is done here (not in main)
+// Function to analyze the source code
 void analyzeSourceCode(ifstream &input, ofstream &output) {
     string line;
     int totalLines = 0;
@@ -14,10 +14,10 @@ void analyzeSourceCode(ifstream &input, ofstream &output) {
 
     output << "========== SOURCE CODE ANALYSIS ==========" << endl;
 
-    // Read the file line by line until the end (EOF)
+    // Read each line until the end of the file
     while (getline(input, line)) {
 
-        // If the file came from Windows, a '\r' may remain at the end. Remove it.
+        // Remove '\r' if it exists
         if (!line.empty() && line[line.length() - 1] == '\r') {
             line.erase(line.length() - 1);
         }
@@ -25,10 +25,10 @@ void analyzeSourceCode(ifstream &input, ofstream &output) {
         totalLines++;
         output << "Line " << totalLines << ": " << line << endl;
 
-        // Count characters (spaces and tabs are included, newline is not)
+        // Count characters in the line
         totalChars += line.length();
 
-        // Check if the line has at least one non-whitespace character
+        // Check if the line contains any non-whitespace character
         bool hasText = false;
         for (int i = 0; i < line.length(); i++) {
             if (!isspace((unsigned char)line[i])) {
@@ -51,7 +51,6 @@ void analyzeSourceCode(ifstream &input, ofstream &output) {
     output << "Total characters : " << totalChars << endl;
 }
 
-// main() only does setup: open files, check, call function, close files
 int main() {
     ifstream input("input.txt");
     ofstream output("output.txt");
@@ -60,6 +59,7 @@ int main() {
         cout << "Error: Could not open input.txt. Please check that the file exists." << endl;
         return 1;
     }
+
     if (!output.is_open()) {
         cout << "Error: Could not create output.txt." << endl;
         input.close();
